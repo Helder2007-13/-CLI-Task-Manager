@@ -70,3 +70,4 @@ CLI (Menu + InputHandler)
 | Custom exceptions         | `TaskException`, `TaskNotFoundException`, `InvalidInputException`, `StorageException` |
 | JSON persistence          | `JsonStorage` with `save()` / `load()`          |
 | Unit tests                | 7 tests covering repository, service, and models |
+# task_cli
