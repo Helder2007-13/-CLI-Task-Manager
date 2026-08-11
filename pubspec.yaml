@@ -1,12 +1,12 @@
 name: task_manager
-description: A sample command-line application.
+
+description: A command-line task management application written in pure Dart.
+
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
 
 environment:
   sdk: ^3.12.2
 
-# Add regular dependencies here.
 dependencies:
   path: ^1.9.0
 

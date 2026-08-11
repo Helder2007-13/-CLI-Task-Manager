@@ -16,13 +16,20 @@ class NormalTask extends Task {
     : super(
         json['id'] as int,
         json['title'] as String,
-        switch (json['priority'] as String) {
-          'medium' => Priority.medium,
-          'low' => Priority.low,
-          _ => Priority.low,
-        },
+        _priorityFromJson(json['priority']),
         DateTime.parse(json['createdAt'] as String),
-        json['isDone'] as bool,
-        json['deadline'] != null ? DateTime.parse(json['deadline'] as String) : null
+        json['isDone'] as bool? ?? false,
+        json['deadline'] != null
+            ? DateTime.parse(json['deadline'] as String)
+            : null,
       );
+
+  static Priority _priorityFromJson(dynamic value) {
+    return switch (value as String?) {
+      'high' => Priority.high,
+      'medium' => Priority.medium,
+      'low' => Priority.low,
+      _ => Priority.medium,
+    };
+  }
 }
