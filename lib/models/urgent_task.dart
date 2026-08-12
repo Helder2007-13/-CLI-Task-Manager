@@ -5,11 +5,8 @@ class UrgentTask extends Task {
   @override
   String get type => 'urgent';
 
-  UrgentTask.newTask(
-    int id,
-    String title, [
-    DateTime? deadline,
-  ]) : super(id, title, Priority.high, DateTime.now(), false, deadline);
+  UrgentTask.newTask(int id, String title, [DateTime? deadline])
+    : super(id, title, Priority.high, DateTime.now(), false, deadline);
 
   UrgentTask.fromJson(Map<String, dynamic> json)
     : super(
@@ -17,7 +14,9 @@ class UrgentTask extends Task {
         json['title'] as String,
         Priority.high,
         DateTime.parse(json['createdAt'] as String),
-        json['isDone'] as bool,
-        json['deadline'] != null ? DateTime.parse(json['deadline'] as String) : null
+        json['isDone'] as bool? ?? false,
+        json['deadline'] != null
+            ? DateTime.parse(json['deadline'] as String)
+            : null,
       );
 }

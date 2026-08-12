@@ -3,37 +3,52 @@ import 'dart:io';
 
 import 'package:task_manager/exceptions/task_exception.dart';
 
-/// Handles reading and writing task data to a local JSON file.
 class JsonStorage {
-  final String _filePath;
+  final String filePath;
 
-  JsonStorage([this._filePath = 'tasks.json']);
+  const JsonStorage([this.filePath = 'tasks.json']);
 
-  /// Saves the list of task maps to the JSON file.
   void save(List<Map<String, dynamic>> tasks) {
     try {
-      final tasksInString = jsonEncode(tasks);
-      File(_filePath).writeAsStringSync(tasksInString);
+      final file = File(filePath);
+      final jsonString = const JsonEncoder.withIndent('  ').convert(tasks);
+
+      file.writeAsStringSync(jsonString);
     } catch (e) {
       throw StorageException('Failed to save tasks: $e');
     }
   }
 
-  /// Loads and returns the list of task maps from the JSON file.
-  /// Returns an empty list if the file does not exist.
   List<Map<String, dynamic>> load() {
     try {
-      final file = File(_filePath);
+      final file = File(filePath);
+
       if (!file.existsSync()) {
         return [];
       }
+
       final content = file.readAsStringSync();
+
       if (content.trim().isEmpty) {
         return [];
       }
-      final decoded = jsonDecode(content) as List<dynamic>;
-      return decoded.cast<Map<String, dynamic>>();
+
+      final decoded = jsonDecode(content);
+
+      if (decoded is! List) {
+        throw const FormatException('JSON root must be a list.');
+      }
+
+      return decoded
+          .map<Map<String, dynamic>>(
+            (item) => Map<String, dynamic>.from(item as Map),
+          )
+          .toList();
     } catch (e) {
+      if (e is StorageException) {
+        rethrow;
+      }
+
       throw StorageException('Failed to load tasks: $e');
     }
   }

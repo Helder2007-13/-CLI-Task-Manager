@@ -1,73 +1,70 @@
 # Task Manager CLI
 
-A command-line task management application written in pure Dart.
+A complete command-line task management application written in pure Dart.
 
 ## Features
 
-- **Add tasks** — with title, priority (low/medium/high), and optional deadline
-- **Urgent tasks** — automatically set to high priority
-- **List tasks** — sorted by priority or creation date
-- **Mark tasks as done**
-- **Delete tasks**
-- **JSON persistence** — tasks are saved to a local `tasks.json` file
+- Add normal tasks
+- Add urgent tasks
+- Set priority:
+  - low
+  - medium
+  - high
+- Add optional deadlines
+- List all tasks
+- Sort tasks by priority
+- Sort tasks by creation date
+- Mark tasks as completed
+- Delete tasks
+- Save tasks to a local JSON file
+- Load tasks automatically when the application starts
+- Custom exception handling
+- Generic repository
+- Abstract classes and inheritance
+- Unit tests
+
+## Technologies
+
+- Dart 3.12.2+
+- Dart `dart:io`
+- JSON
+- Package `test`
+
+No Flutter is required.
 
 ## Project Structure
 
-```
+```text
 lib/
 ├── cli/
-│   ├── input_handler.dart    # User input reading & validation
-│   └── menu.dart             # Interactive CLI menu
+│   ├── input_handler.dart
+│   └── menu.dart
 ├── exceptions/
-│   └── task_exception.dart   # Custom exception hierarchy
+│   └── task_exception.dart
 ├── interfaces/
-│   └── repository.dart       # Generic Repository<T> interface
+│   └── repository.dart
 ├── models/
-│   ├── priority.dart         # Priority enum (low, medium, high)
-│   ├── task.dart             # Abstract Task class
-│   ├── normal_task.dart      # NormalTask (any priority)
-│   └── urgent_task.dart      # UrgentTask (always high)
+│   ├── priority.dart
+│   ├── task.dart
+│   ├── normal_task.dart
+│   └── urgent_task.dart
 ├── repositories/
-│   └── task_repository.dart  # In-memory task repository
+│   └── task_repository.dart
 ├── services/
-│   └── task_service.dart     # Business logic layer
+│   └── task_service.dart
 └── storage/
-    └── json_storage.dart     # JSON file persistence
-```
+    └── json_storage.dart
 
-## How to Run
+test/
+├── models/
+│   ├── normal_task_test.dart
+│   └── urgent_task_test.dart
+├── repositories/
+│   └── task_repository_test.dart
+├── services/
+│   └── task_service_test.dart
+└── storage/
+    └── json_storage_test.dart
 
-```bash
-dart run
-```
-
-## How to Run Tests
-
-```bash
-dart test
-```
-
-## Architecture
-
-```
-CLI (Menu + InputHandler)
-        │
-   TaskService       ← business logic, sorting, ID management
-        │
-  TaskRepository     ← in-memory CRUD (implements Repository<Task>)
-        │
-   JsonStorage       ← file read/write (tasks.json)
-```
-
-## Technical Highlights
-
-| Requirement               | Implementation                                  |
-|---------------------------|------------------------------------------------|
-| Abstract classes          | `Task` (abstract) → `NormalTask` / `UrgentTask` |
-| Inheritance               | `NormalTask extends Task`, `UrgentTask extends Task` |
-| Interface                 | `Repository<T>` (abstract class as interface)   |
-| Generics                  | `Repository<T>`, `List<Task>`                   |
-| Custom exceptions         | `TaskException`, `TaskNotFoundException`, `InvalidInputException`, `StorageException` |
-| JSON persistence          | `JsonStorage` with `save()` / `load()`          |
-| Unit tests                | 7 tests covering repository, service, and models |
-# task_cli
+bin/
+└── task_manager.dart

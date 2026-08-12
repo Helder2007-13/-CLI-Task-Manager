@@ -55,8 +55,11 @@ void main() {
       expect(result.title, equals('Search task'));
     });
 
-    test('search for a non-existent task throws StateError', () {
-      expect(() => repository.search(999), throwsA(isA<StateError>()));
+    test('search for a non-existent task throws TaskNotFoundException', () {
+      expect(
+        () => repository.search(999),
+        throwsA(isA<TaskNotFoundException>()),
+      );
     });
 
     test('update a task', () {
@@ -70,6 +73,13 @@ void main() {
       final updated = repository.search(1);
 
       expect(updated.title, equals('New title'));
+    });
+
+    test('delete non-existent task throws TaskNotFoundException', () {
+      expect(
+        () => repository.delete(999),
+        throwsA(isA<TaskNotFoundException>()),
+      );
     });
   });
 
@@ -177,6 +187,17 @@ void main() {
       expect(tasks[0].priority, equals(Priority.high));
       expect(tasks[1].priority, equals(Priority.medium));
       expect(tasks[2].priority, equals(Priority.low));
+    });
+
+    test('sort tasks by creation date', () {
+      service.addTask('First task', Priority.low);
+
+      service.addTask('Second task', Priority.medium);
+
+      final tasks = service.getTasksSortedByDate();
+
+      expect(tasks.length, equals(2));
+      expect(tasks.first.title, equals('Second task'));
     });
   });
 
@@ -321,6 +342,7 @@ void main() {
       expect(result.first['id'], equals(1));
       expect(result.first['title'], equals('Test task'));
       expect(result.first['priority'], equals('medium'));
+      expect(result.first['isDone'], equals(false));
     });
   });
 }

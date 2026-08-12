@@ -7,6 +7,10 @@ class TaskRepository implements Repository<Task> {
 
   @override
   void add(Task task) {
+    if (_tasks.any((existing) => existing.id == task.id)) {
+      throw DuplicateTaskException(task.id);
+    }
+
     _tasks.add(task);
   }
 
@@ -23,9 +27,7 @@ class TaskRepository implements Repository<Task> {
 
   @override
   void update(Task task) {
-    final index = _tasks.indexWhere(
-      (existingTask) => existingTask.id == task.id,
-    );
+    final index = _tasks.indexWhere((existing) => existing.id == task.id);
 
     if (index == -1) {
       throw TaskNotFoundException(task.id);
@@ -47,10 +49,6 @@ class TaskRepository implements Repository<Task> {
 
   @override
   List<Task> getAll() {
-    return List<Task>.from(_tasks);
-  }
-
-  void clear() {
-    _tasks.clear();
+    return List.unmodifiable(_tasks);
   }
 }

@@ -1,7 +1,5 @@
 name: task_manager
-
 description: A command-line task management application written in pure Dart.
-
 version: 1.0.0
 
 environment:

@@ -31,11 +31,12 @@ class InputHandler {
   }
 
   Priority readPriority() {
-    print('  1. Low');
-    print('  2. Medium');
-    print('  3. High');
+    stdout.writeln();
+    stdout.writeln('1. Low');
+    stdout.writeln('2. Medium');
+    stdout.writeln('3. High');
 
-    final choice = readInt('  Choose priority (1-3): ');
+    final choice = readInt('Choose priority (1-3): ');
 
     return switch (choice) {
       1 => Priority.low,
@@ -46,7 +47,7 @@ class InputHandler {
   }
 
   DateTime? readOptionalDeadline() {
-    stdout.write('  Deadline (YYYY-MM-DD, or press Enter to skip): ');
+    stdout.write('Deadline (YYYY-MM-DD, or Enter to skip): ');
 
     final input = stdin.readLineSync()?.trim() ?? '';
 

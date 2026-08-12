@@ -16,7 +16,7 @@ class NormalTask extends Task {
     : super(
         json['id'] as int,
         json['title'] as String,
-        _priorityFromJson(json['priority']),
+        _priorityFromString(json['priority'] as String),
         DateTime.parse(json['createdAt'] as String),
         json['isDone'] as bool? ?? false,
         json['deadline'] != null
@@ -24,12 +24,12 @@ class NormalTask extends Task {
             : null,
       );
 
-  static Priority _priorityFromJson(dynamic value) {
-    return switch (value as String?) {
+  static Priority _priorityFromString(String value) {
+    return switch (value) {
       'high' => Priority.high,
       'medium' => Priority.medium,
       'low' => Priority.low,
-      _ => Priority.medium,
+      _ => throw FormatException('Invalid priority: $value'),
     };
   }
 }

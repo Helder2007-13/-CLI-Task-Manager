@@ -1,10 +1,32 @@
-# https://dart.dev/tools/private-files
-# Created by `dart pub`
+# Dart generated files
 .dart_tool/
+.packages
+build/
 
-# Runtime data (generated when the app runs)
+# Coverage
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Local application data
 tasks.json
+test_tasks_*.json
 
-# Non-project files
-code_resume.txt
-PROJECT_CONTEXT.md
+# Environment / secrets
+.env
+.env.*

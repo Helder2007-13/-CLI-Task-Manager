@@ -8,11 +8,10 @@ void main() {
   final repository = TaskRepository();
   final storage = JsonStorage();
   final service = TaskService(repository, storage);
+  final input = InputHandler();
 
   service.loadTasks();
 
-  final input = InputHandler();
   final menu = Menu(service, input);
-
   menu.run();
 }

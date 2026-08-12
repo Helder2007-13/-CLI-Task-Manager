@@ -16,13 +16,15 @@ class TaskService {
   void loadTasks() {
     final data = _storage.load();
 
-    _repository.clear();
-    _nextId = 1;
-
     for (final json in data) {
       final task = _taskFromJson(json);
 
-      _repository.add(task);
+      try {
+        _repository.add(task);
+      } catch (_) {
+        // Ignore duplicate IDs while loading.
+        continue;
+      }
 
       if (task.id >= _nextId) {
         _nextId = task.id + 1;
@@ -31,20 +33,30 @@ class TaskService {
   }
 
   Task addTask(String title, Priority priority, [DateTime? deadline]) {
-    final task = NormalTask.newTask(_nextId++, title, priority, deadline);
+    final cleanTitle = title.trim();
+
+    if (cleanTitle.isEmpty) {
+      throw Exception('Task title cannot be empty.');
+    }
+
+    final task = NormalTask.newTask(_nextId++, cleanTitle, priority, deadline);
 
     _repository.add(task);
-
     _persist();
 
     return task;
   }
 
   Task addUrgentTask(String title, [DateTime? deadline]) {
-    final task = UrgentTask.newTask(_nextId++, title, deadline);
+    final cleanTitle = title.trim();
+
+    if (cleanTitle.isEmpty) {
+      throw Exception('Task title cannot be empty.');
+    }
+
+    final task = UrgentTask.newTask(_nextId++, cleanTitle, deadline);
 
     _repository.add(task);
-
     _persist();
 
     return task;
@@ -55,7 +67,7 @@ class TaskService {
   }
 
   List<Task> getTasksSortedByPriority() {
-    final tasks = _repository.getAll();
+    final tasks = List<Task>.from(_repository.getAll());
 
     const order = {Priority.high: 0, Priority.medium: 1, Priority.low: 2};
 
@@ -65,7 +77,7 @@ class TaskService {
   }
 
   List<Task> getTasksSortedByDate() {
-    final tasks = _repository.getAll();
+    final tasks = List<Task>.from(_repository.getAll());
 
     tasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
@@ -74,10 +86,6 @@ class TaskService {
 
   void markAsDone(int id) {
     final task = _repository.search(id);
-
-    if (task.isDone) {
-      return;
-    }
 
     task.isDone = true;
 

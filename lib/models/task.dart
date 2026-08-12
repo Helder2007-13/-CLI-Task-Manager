@@ -8,7 +8,6 @@ abstract class Task {
   DateTime? deadline;
   bool isDone;
 
-  /// Subclass type identifier used for JSON serialization.
   String get type;
 
   Task(
@@ -21,11 +20,12 @@ abstract class Task {
   ]);
 
   Map<String, dynamic> toJson() {
-    String priorityInString = switch(priority){
+    final String priorityInString = switch (priority) {
       Priority.high => 'high',
       Priority.medium => 'medium',
-      Priority.low => 'low'
+      Priority.low => 'low',
     };
+
     return {
       'type': type,
       'id': id,
